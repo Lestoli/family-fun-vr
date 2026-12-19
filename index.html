@@ -68,7 +68,10 @@ nav .links a:hover{color:var(--ink);background:var(--line)}
 .game ul.feat{list-style:none;padding:0;margin:18px 0 26px;display:grid;gap:10px}
 .game ul.feat li{display:flex;gap:12px;align-items:flex-start}
 .game ul.feat li::before{content:"";flex:none;width:10px;height:10px;margin-top:8px;border-radius:50%;background:var(--dot)}
-.game.heist{--dot:#ff4b4b}.game.lava{--dot:#ffb03a}
+.game.heist{--dot:#ff4b4b}.game.lava{--dot:#ffb03a}.game.textpop{--dot:#5b9bff}
+.game.textpop{background:linear-gradient(180deg,#0a1433,#14245a)}
+.btn.textpop{background:#2f6fed;color:#fff}
+.places.shots .place img{aspect-ratio:16/9}
 .places-h{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:clamp(40px,5vw,64px) 0 16px}
 .places-h h3{font-size:26px}
 .places-h .nav2{display:flex;gap:8px}
@@ -117,6 +120,7 @@ footer a{font-weight:700;color:var(--ink);min-height:44px;display:inline-flex;al
     <div class="links">
       <a href="#laser-heist">Laser Heist</a>
       <a href="#floor-is-lava">The Floor is Lava</a>
+      <a href="#textpop">TextPop</a>
       <a href="#how">How it works</a>
       <a href="privacy.html">Privacy</a>
     </div>
@@ -186,6 +190,28 @@ footer a{font-weight:700;color:var(--ink);min-height:44px;display:inline-flex;al
   </div>
 </section>
 
+<section class="band game textpop" id="textpop">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <img class="logo" src="img/TextPop_logo.png" alt="TextPop">
+        <h2>Your phone's texts, right in your headset.</h2>
+        <p>Keep playing when your phone buzzes. TextPop connects your phone to your Quest over Bluetooth, so new texts pop up over whatever game you're in, and you can answer without taking your headset off.</p>
+        <ul class="feat">
+          <li>New texts pop up over any game, with a sound, showing your contacts' names.</li>
+          <li>Just say "reply" and your message to answer without stopping.</li>
+          <li>Open the Messages window to read whole conversations and type back.</li>
+          <li>Set up once in about a minute. Works with iPhone and Android.</li>
+        </ul>
+        <a class="btn textpop" data-store="textpop" href="#">Get it on Meta Quest</a>
+      </div>
+      <div class="cover"><img src="img/TextPop_cover.jpg" alt="TextPop key art: text notifications floating beside the TextPop logo"></div>
+    </div>
+    <div class="places-h"><h3>See it in action</h3><div class="nav2"><button data-dir="-1" data-for="tp" aria-label="Previous">‹</button><button data-dir="1" data-for="tp" aria-label="Next">›</button></div></div>
+    <div class="places shots" id="tp"></div>
+  </div>
+</section>
+
 <section class="band" id="how">
   <div class="wrap">
     <h2 class="sec-h">How it works</h2>
@@ -216,14 +242,14 @@ footer a{font-weight:700;color:var(--ink);min-height:44px;display:inline-flex;al
 <footer>
   <div class="wrap">
     <span>© 2026 Family Fun VR</span>
-    <a href="privacy.html">Privacy Policy</a>
+    <span><a href="privacy.html">Privacy Policy</a> · <a href="privacy-textpop.html">TextPop Privacy Policy</a></span>
   </div>
 </footer>
 
 <script>
 {
   // Meta Horizon Store pages - paste each game's store link here
-  const STORE = { heist: "", lava: "" };
+  const STORE = { heist: "", lava: "", textpop: "" };
 
   const heist = [
     ["gallery", "The Gallery", "Steal the diamond necklace"],
@@ -239,9 +265,16 @@ footer a{font-weight:700;color:var(--ink);min-height:44px;display:inline-flex;al
     ["inferno", "The Inferno", "Levels 31 to 40"],
     ["suncore", "The Sun Core", "Levels 41 to 50"]
   ];
+  const textpop = [
+    ["1", "Texts pop up in any game", "A new text arrives mid-song"],
+    ["2", "Reply by voice", "Say \"reply\" and your message"],
+    ["4", "Read whole conversations", "Double-press to open Messages"],
+    ["5", "Type back", "Use the keyboard when you want to"]
+  ];
   const card = (pre, [f, n, s]) => `<div class="place"><img src="img/${pre}_${f}.jpg" alt="${n}" loading="lazy"><div><b>${n}</b><span>${s}</span></div></div>`;
   document.getElementById("hp").innerHTML = heist.map(p => card("heist", p)).join("");
   document.getElementById("lp").innerHTML = lava.map(p => card("lava", p)).join("");
+  document.getElementById("tp").innerHTML = textpop.map(p => card("textpop", p)).join("");
 
   document.querySelectorAll("[data-for]").forEach(b => b.addEventListener("click", () => {
     const row = document.getElementById(b.dataset.for);
